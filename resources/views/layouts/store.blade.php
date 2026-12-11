@@ -10,12 +10,12 @@
 @yield('head')
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{-- Brand Book fonts: Noto Serif Bengali (headings), Hind Siliguri (body), Poppins (labels / numbers).
+{{-- Brand Book fonts: Hind Siliguri (headings + body), Poppins (labels / numbers).
      Fonts load without blocking the first paint (system font shows until they arrive). --}}
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 {{-- Hind Siliguri's "1" / "১" is hard to read: only these two characters come from Noto Sans Bengali --}}
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&text=%E0%A7%A71&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
+<noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="{{ asset('css/store.css') }}?v={{ filemtime(public_path('css/store.css')) }}">
 <link rel="icon" href="{{ asset(ltrim((string) setting('store.logo', 'images/dermafis-mark.svg'), '/')) }}">
 </head>
