@@ -151,7 +151,7 @@ class AdminTest extends TestCase
         $p->refresh();
         $this->assertSame('990.00', $this->package($p)->price);
         $this->assertSame('3530.00', $this->package($p)->regular_price);
-        $this->get('/')->assertOk()->assertSee('অর্ডার কনফার্ম করুন ৳ 990.00')->assertSee('Scalp Care Combo Pro')
+        $this->get('/')->assertOk()->assertSee('সর্বমোট</td><td>৳ 990.00', false)->assertSee('Scalp Care Combo Pro')
             ->assertSee('"contentId":"HSCC-PRO"', false)->assertSee('"category":"Hair Care"', false);
 
         // the order is charged the new price and Meta receives name, ID and category
@@ -172,7 +172,7 @@ class AdminTest extends TestCase
         $this->post('/admin/products', ['name' => 'New Oil', 'sku' => 'OIL1', 'regular_price' => 800, 'is_active' => '1', 'on_landing' => '1'])
             ->assertRedirect('/admin/products');
         $new = Product::where('sku', 'OIL1')->sole();
-        $this->get('/')->assertOk()->assertSee('অর্ডার কনফার্ম করুন ৳ 800.00');
+        $this->get('/')->assertOk()->assertSee('সর্বমোট</td><td>৳ 800.00', false);
 
         $this->delete('/admin/products/'.$new->id)->assertSessionHas('error'); // on landing: refused
         $this->delete('/admin/products/'.$old->id)->assertSessionHas('ok');

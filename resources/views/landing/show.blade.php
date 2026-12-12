@@ -43,12 +43,12 @@
   ];
   $ico = fn ($k, $s = 24) => '<svg viewBox="0 0 24 24" width="'.$s.'" height="'.$s.'" aria-hidden="true"><g fill="currentColor">'.$icons[$k].'</g></svg>';
   $efficacy = [
-    ['clock', '১০ মিনিটেই আরাম', 'চুলকানি আর জ্বালাপোড়া থেকে দ্রুত আরাম।'],
-    ['leaf', 'প্রাকৃতিক সমাধান', 'প্রাকৃতিক উপাদানে তৈরি, কড়া কেমিক্যাল ছাড়া, মৃদু।'],
-    ['flask', 'বিজ্ঞানে পরীক্ষিত', 'আধুনিক বিজ্ঞানে তৈরি, BCSIR ল্যাবে পরীক্ষিত।'],
-    ['expert', 'বিশেষজ্ঞের সাথে', 'কেনার পরও hair specialist-এর পরামর্শ।'],
-    ['home', 'সহজ রুটিন', 'ঘরে বসে, দিনে কয়েক মিনিট।'],
-    ['shield', 'পরিবারের সুরক্ষা', 'ছড়ানো ঠেকানোর সহজ গাইড।'],
+    ['clock', 'মিনিট দশেকেই আরাম', 'লাগানোর কিছুক্ষণের মধ্যে চুলকানি আর জ্বালা কমে আসে।'],
+    ['leaf', 'কড়া কেমিক্যাল নেই', 'প্রাকৃতিক উপাদানে বানানো, তাই মাথার ত্বকে আরামদায়ক।'],
+    ['flask', 'ল্যাবে টেস্ট করা', 'BCSIR ল্যাবে পরীক্ষা করে নিরাপদ পাওয়া গেছে।'],
+    ['expert', 'কেনার পরেও পাশে আছি', 'কিছু বুঝতে না পারলে hair specialist-কে ফোন করবেন।'],
+    ['home', 'ব্যবহার সহজ', 'গোসলের সময় কয়েক মিনিট, এটুকুই।'],
+    ['shield', 'পরিবারে যেন না ছড়ায়', 'চিরুনি, তোয়ালে, বালিশ নিয়ে কী করবেন, বলে দিই।'],
   ];
   $certs = [
     ['cert1.webp', 'BCSIR এনালাইসিস রিপোর্ট (১)', [['প্রতিষ্ঠান', 'BCSIR ল্যাবরেটরিজ, ঢাকা'], ['নমুনা', 'হেদায়া স্ক্যাল্প টনিক']], 'নমুনাটি নিরাপদ এবং এতে pH ৭.২ পাওয়া গেছে।'],
@@ -69,7 +69,7 @@
 @endphp
 
 @section('title', (string) ($product->meta_title ?: 'Dermafis — ফাঙ্গাল নিয়ে ভয় আর নয়।'))
-@section('description', (string) ($product->meta_description ?: 'বিজ্ঞানে বুঝুন, প্রকৃতিতে যত্ন নিন। ১০ মিনিটেই স্ক্যাল্পের যন্ত্রণা থেকে মুক্তি।'))
+@section('description', (string) ($product->meta_description ?: '১০ মিনিটেই স্ক্যাল্পের যন্ত্রণা থেকে মুক্তি। প্রাকৃতিক উপাদানে বানানো, BCSIR ল্যাবে টেস্ট করা।'))
 
 @section('head')
 <link rel="canonical" href="{{ url('/') }}">
@@ -85,11 +85,6 @@
 @endsection
 
 @section('body')
-<div class="topbar" id="countdownBar">
-  <span class="tb-txt">অফার শেষ হতে বাকি</span>
-  <span class="cd" id="countdown" aria-live="off"><b data-cd="h">১২</b><i>ঘ</i><b data-cd="m">০০</b><i>মি</i><b data-cd="s">০০</b><i>সে</i></span>
-</div>
-
 <header class="nav">
   <div class="wrap">
     <a class="nav-brand" href="{{ url('/') }}" aria-label="Dermafis">
@@ -104,7 +99,6 @@
 {{-- ── ভয় · hook ─────────────────────────────────────────────── --}}
 <section data-section="hero" class="hero">
   <div class="wrap narrow hero-col">
-    <span class="kicker"><i></i>১ লাখের বেশি মানুষের ভরসা</span>
     <h1>ফাঙ্গাল নিয়ে <span class="hl">ভয়</span> আর নয়।</h1>
     <p class="usp">১০ মিনিটেই স্ক্যাল্পের যন্ত্রণা থেকে মুক্তি</p>
     <div class="video-box">
@@ -113,31 +107,27 @@
         <span class="play" aria-hidden="true"></span>
       </button>
     </div>
-    <p class="lead"><b>বিজ্ঞানে বুঝুন, প্রকৃতিতে যত্ন নিন।</b> প্রাকৃতিক উপাদানে তৈরি, ল্যাবে পরীক্ষিত Dermafis স্ক্যাল্প কেয়ার কম্বো।</p>
+    <p class="lead">প্রাকৃতিক উপাদানে বানানো, BCSIR ল্যাবে টেস্ট করা Dermafis স্ক্যাল্প কেয়ার কম্বো।</p>
     <a href="#order" class="btn-cta" data-order-cta="hero">এখনই অর্ডার করুন {!! $arrow !!}</a>
-    <p class="micro">ক্যাশ অন ডেলিভারি · {{ $delivery > 0 ? 'দ্রুত ডেলিভারি' : 'ফ্রি হোম ডেলিভারি' }} · মানি ব্যাক গ্যারান্টি</p>
   </div>
-  <!-- <ol class="journey" aria-label="ভয় থেকে নির্ভয়">
-    <li class="on">ভয়</li><li>জানা</li><li>ভরসা</li><li>নির্ভয়</li>
-  </ol> -->
 </section>
 
 <section data-section="symptoms" class="sec" style="border-top: 2px solid #eee;">
   <div class="wrap">
     <header class="sh">
-      <span class="step"><b>০১</b>ভয়: কেন বিপজ্জনক</span>
       <h2>আপনার স্ক্যাল্পে কি এই <span class="accent">লক্ষণগুলো</span> আছে?</h2>
-      <p class="sub">লক্ষণ মিলে গেলে অপেক্ষা নয়, শুরুতেই থামান।</p>
     </header>
-    <div class="grid4">
+    <div class="grid4" data-lb-group="symptoms">
       @foreach($symptoms as [$file, $label])
       <figure class="sym">
-        <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $label }}" width="300" height="300" loading="lazy" decoding="async">
+        <button type="button" class="shot" data-lb="{{ asset('images/hh/'.$file) }}" data-lb-cap="{{ $label }}" aria-label="{{ $label }} বড় করে দেখুন">
+          <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $label }}" width="300" height="300" loading="lazy" decoding="async">
+        </button>
         <figcaption>{{ $label }}</figcaption>
       </figure>
       @endforeach
     </div>
-    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="symptoms">শুরুতেই থামান, অর্ডার করুন {!! $arrow !!}</a></div>
+    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="symptoms">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>
 
@@ -145,9 +135,7 @@
 <section data-section="facts" class="sec soft">
   <div class="wrap narrow">
     <header class="sh">
-      <span class="step"><b>০২</b>বিজ্ঞান: বুঝিয়ে দিই</span>
-      <h2>ভয় কাটে <span class="accent">জানলে</span></h2>
-      <p class="sub">যে ভুল ধারণাগুলো সমস্যা বাড়ায়</p>
+      <h2>যে <span class="accent">ভুল ধারণাগুলো</span> সমস্যা বাড়ায়</h2>
     </header>
     <div class="facts">
       @foreach($facts as [$no, $yes])
@@ -164,17 +152,18 @@
 <section data-section="efficacy" class="sec" id="product-details">
   <div class="wrap">
     <header class="sh">
-      <span class="step"><b>০৩</b>প্রকৃতি: সমাধান</span>
-      <h2>প্রকৃতিতে যত্ন, <span class="accent">বিজ্ঞানে পরীক্ষিত</span></h2>
+      <h2>চুলকানি আর আস্তর, <span class="accent">দুটোরই যত্ন এক কম্বোতে</span></h2>
     </header>
     <ul class="proof">
-      <li><b>100K+</b><span>মানুষের অভিজ্ঞতা</span></li>
-      <li><b>১০ মিনিট</b><span>আরাম শুরু</span></li>
-      <li><b>BCSIR</b><span>ল্যাবে পরীক্ষিত</span></li>
+      <li><b>100K+</b><span>জন ব্যবহার করেছেন</span></li>
+      <li><b>১০ মিনিটে</b><span>চুলকানি কমতে থাকে</span></li>
+      <li><b>BCSIR</b><span>ল্যাবে টেস্ট করা</span></li>
     </ul>
     <div class="sol">
       <div class="prod-card">
-        <img src="{{ $img }}" alt="{{ $product->name }}" width="800" height="800" loading="lazy" decoding="async">
+        <button type="button" class="shot" data-lb="{{ $img }}" data-lb-cap="Dermafis স্ক্যাল্প কেয়ার কম্বো" aria-label="ছবি বড় করে দেখুন">
+          <img src="{{ $img }}" alt="{{ $product->name }}" width="800" height="800" loading="lazy" decoding="async">
+        </button>
         <div class="prod-meta">
           <b>Dermafis স্ক্যাল্প কেয়ার কম্বো</b>
           <span>আজকের অফার <em>৳{{ (int) $price }}</em>@if($regular > $price) <s>৳{{ number_format($regular) }}</s>@endif</span>
@@ -193,14 +182,13 @@
 <section data-section="certs" class="sec soft">
   <div class="wrap">
     <header class="sh">
-      <span class="step"><b>০৩</b>ল্যাবে পরীক্ষিত</span>
       <h2>সরকারি প্রতিষ্ঠানে <span class="accent">পরীক্ষিত ও অনুমোদিত</span></h2>
-      <p class="sub">BCSIR ও BSTI · ছবিতে চাপ দিয়ে বড় করে দেখুন</p>
+      <p class="sub">BCSIR ও BSTI · ছবিতে চাপ দিলে বড় হবে</p>
     </header>
     <div class="certs" data-lb-group="certs">
       @foreach($certs as [$file, $title, $rows, $text])
       <article class="cert">
-        <button type="button" class="shot" data-lb="{{ asset('images/hh/'.$file) }}" aria-label="{{ $title }} বড় করে দেখুন">
+        <button type="button" class="shot" data-lb="{{ asset('images/hh/'.$file) }}" data-lb-cap="{{ $title }} · {{ $text }}" aria-label="{{ $title }} বড় করে দেখুন">
           <img src="{{ asset('images/hh/'.$file) }}" alt="{{ $title }}" loading="lazy" decoding="async" width="400" height="560">
         </button>
         <h3>{{ $title }}</h3>
@@ -210,15 +198,14 @@
       @endforeach
     </div>
     <p class="swipe-hint" aria-hidden="true">← স্লাইড করুন →</p>
-    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="certs">পরীক্ষিত সমাধান নিন {!! $arrow !!}</a></div>
+    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="certs">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>
 
 <section data-section="videos" class="sec dark">
   <div class="wrap">
     <header class="sh">
-      <span class="step"><b>০৩</b>বাস্তব মানুষের অভিজ্ঞতা</span>
-      <h2>যারা ভয় <span class="accent">পার হয়ে এসেছেন</span></h2>
+      <h2>যারা ব্যবহার করেছেন, <span class="accent">তাদের মুখেই শুনুন</span></h2>
     </header>
     <div class="vgrid">
       @foreach($yt as $id)
@@ -229,7 +216,7 @@
       @endforeach
     </div>
     <p class="swipe-hint" aria-hidden="true">← স্লাইড করে আরও ভিডিও দেখুন →</p>
-    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="videos">আমিও শুরু করতে চাই {!! $arrow !!}</a></div>
+    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="videos">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>
 
@@ -238,32 +225,28 @@
     <div class="ubp">
       <b>100K<i>+</i></b>
       <div>
-        <h2>আপনি একা নন</h2>
-        <p>১ লাখের বেশি মানুষ এই ভয় পার হয়ে এসেছেন।</p>
+        <h2>১ লাখের বেশি মানুষ ব্যবহার করছেন</h2>
+        <p>নিচে কয়েকজনের পাঠানো মেসেজ।</p>
       </div>
     </div>
     <div class="hscroll" data-lb-group="reviews">
       @for($i = 1; $i <= 6; $i++)
-      <button type="button" class="shot" data-lb="{{ asset('images/hh/review'.$i.'.webp') }}" aria-label="রিভিউ {{ $i }} বড় করে দেখুন">
+      <button type="button" class="shot" data-lb="{{ asset('images/hh/review'.$i.'.webp') }}" data-lb-cap="গ্রাহকের পাঠানো রিভিউ" aria-label="রিভিউ {{ $i }} বড় করে দেখুন">
         <img src="{{ asset('images/hh/review'.$i.'.webp') }}" alt="গ্রাহকের রিভিউ {{ $i }}" loading="lazy" decoding="async" width="320" height="560">
       </button>
       @endfor
     </div>
-    <p class="swipe-hint" aria-hidden="true">← স্লাইড করুন · চাপ দিয়ে বড় করে দেখুন →</p>
-    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="reviews">আমিও ভয় কাটাতে চাই {!! $arrow !!}</a></div>
+    <p class="swipe-hint" aria-hidden="true">← স্লাইড করুন · ছবিতে চাপ দিলে বড় হবে →</p>
+    <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="reviews">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>
 
 {{-- ── নির্ভয় · এখনই ─────────────────────────────────────────── --}}
 <section data-section="package" class="sec soft">
   <div class="wrap narrow">
-    <header class="sh">
-      <span class="step"><b>০৪</b>এখনই: সিদ্ধান্ত</span>
-      <h2>আজই শুরু করুন, <span class="accent">পরিবারকেও বাঁচান</span></h2>
-    </header>
     <div class="pkg">
       <div class="pkg-head">
-        <img src="{{ asset('images/hh/offer-tag.webp') }}" alt="" width="60" height="60" loading="lazy" decoding="async">
+        <img class="offer-tag" src="{{ asset('images/hh/offer-tag.webp') }}" alt="Special offer" width="438" height="139" loading="lazy" decoding="async">
         <div><h3>কম্বো প্যাকেজে যা যা পাচ্ছেন</h3><p>আজকের বিশেষ অফার</p></div>
       </div>
       <ul class="pkg-items">
@@ -272,7 +255,7 @@
       <div class="pkg-total">
         @if($regular > $price)<p class="was">রেগুলার মূল্য <s>৳ {{ bn_digits(number_format($regular)) }}</s></p>@endif
         <p class="offer">আজ মাত্র <b>৳{{ (int) $price }}</b></p>
-        <a href="#order" class="btn-cta" data-order-cta="package">অফার মূল্যে অর্ডার করুন {!! $arrow !!}</a>
+        <a href="#order" class="btn-cta" data-order-cta="package">এখনই অর্ডার করুন {!! $arrow !!}</a>
       </div>
     </div>
     <ul class="trust">
@@ -287,9 +270,8 @@
 <section data-section="order" class="sec order-sec" id="order">
   <div class="wrap narrow">
     <header class="sh">
-      <span class="step"><b>✓</b>শেষ ধাপ</span>
       <h2>অর্ডার করতে <span class="accent">ফর্মটি পূরণ করুন</span></h2>
-      <p class="sub">মাত্র ৩টি তথ্য · আমাদের প্রতিনিধি ফোন করে কনফার্ম করবেন</p>
+      <p class="sub">নাম, ঠিকানা আর মোবাইল নম্বর দিন। আমরা ফোন করে অর্ডার কনফার্ম করব।</p>
     </header>
     @if($recentOrder)
     <div class="ordered" id="alreadyOrdered" data-clarity-mask="true">
@@ -338,7 +320,7 @@
           <label><input type="radio" checked disabled> ক্যাশ অন ডেলিভারি</label>
           <p>পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।</p>
         </div>
-        <button type="submit" class="place" id="submitBtn">অর্ডার কনফার্ম করুন {{ $money($total) }}</button>
+        <button type="submit" class="place" id="submitBtn">অর্ডার করুন</button>
         <p class="secure">🔒 আপনার তথ্য শুধু ডেলিভারির জন্য ব্যবহার হবে</p>
       </div>
     </form>
@@ -348,13 +330,13 @@
 
 <section data-section="contact" class="sec contact-sec">
   <div class="wrap narrow center">
-    <h2>প্রশ্ন আছে? <span class="accent">সরাসরি কথা বলুন</span></h2>
+    <h2>কিছু জানার থাকলে <span class="accent">মেসেজ বা কল করুন</span></h2>
     <div class="contact">
       @if($messenger)<a class="c-msg" href="{{ $messenger }}" target="_blank" rel="noopener" data-clarity-event="messenger_click">মেসেঞ্জার</a>@endif
       @if($wa)<a class="c-wa" href="https://wa.me/{{ $wa }}" target="_blank" rel="noopener" data-clarity-event="whatsapp_click">WhatsApp</a>@endif
       @if($tel)<a class="c-call" href="tel:{{ $tel }}" data-clarity-event="call_click">কল করুন</a>@endif
     </div>
-    <p class="doc-note"><b>সৎ পরামর্শ:</b> খোলা ক্ষত, পুঁজ, ফোলা বা জ্বর থাকলে, বা ছোট বাচ্চার মাথায় দাগ হলে আগে ডাক্তার দেখান।</p>
+    <p class="doc-note">মাথায় ঘা, পুঁজ বা ফোলা থাকলে কিংবা সাথে জ্বর এলে আগে একজন ডাক্তার দেখিয়ে নিন। বাচ্চার মাথায় দাগ দেখলেও তাই করবেন।</p>
     <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="contact">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>
@@ -362,7 +344,7 @@
 <section class="signoff" aria-label="Dermafis">
   <div class="wrap">
     <img src="{{ $mark }}" alt="Dermafis" width="72" height="60" loading="lazy">
-    <p>ফাঙ্গাল নিয়ে ভয় আর নয়।<small>বিজ্ঞানে বুঝুন, প্রকৃতিতে যত্ন নিন।</small></p>
+    <p>ফাঙ্গাল নিয়ে ভয় আর নয়।</p>
   </div>
 </section>
 </main>
@@ -370,15 +352,14 @@
 <div class="lb" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="ছবি">
   <button type="button" class="lb-x" data-lb-close aria-label="বন্ধ করুন">&times;</button>
   <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="আগের ছবি">&#8249;</button>
-  <img id="lightboxImg" src="" alt="">
+  <div class="lb-stage" id="lightboxStage"><img id="lightboxImg" src="" alt=""></div>
   <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="পরের ছবি">&#8250;</button>
-  <span class="lb-count" id="lightboxCount"></span>
+  <div class="lb-foot"><p class="lb-cap" id="lightboxCap"></p><span class="lb-count" id="lightboxCount"></span><small class="lb-tip">ছবিতে চাপ দিলে আরও বড় হবে</small></div>
 </div>
 
 @unless($recentOrder)
 <div class="sticky-order" id="stickyOrder">
-  <div class="so-price"><b>{{ $money($total) }}</b>@if($regular > $price)<s>৳ {{ number_format($regular) }}</s>@endif</div>
-  <a href="#order" class="so-btn" data-order-cta="sticky" data-goto-form>অর্ডার করুন</a>
+  <a href="#order" class="so-btn" data-order-cta="sticky" data-goto-form>এখনই অর্ডার করুন</a>
 </div>
 @endunless
 

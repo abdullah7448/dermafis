@@ -15,7 +15,7 @@ class LandingPageTest extends TestCase
         $this->get('/')->assertOk()
             ->assertSee('ফাঙ্গাল নিয়ে ভয় আর নয়।')
             ->assertSee('কম্বো প্যাকেজে যা যা পাচ্ছেন')
-            ->assertSee('অর্ডার কনফার্ম করুন ৳ 1,150.00')
+            ->assertSee('সর্বমোট</td><td>৳ 1,150.00', false)
             ->assertSee('Copyright © Dermafis. All Rights Reserved.', false)
             ->assertSee('id="checkoutForm"', false);
     }
@@ -33,7 +33,7 @@ class LandingPageTest extends TestCase
     {
         $p = $this->seedStore();
         $this->package($p)->update(['price' => 999]);
-        $this->get('/')->assertOk()->assertSee('অর্ডার কনফার্ম করুন ৳ 999.00')->assertSee('"price":999', false);
+        $this->get('/')->assertOk()->assertSee('সর্বমোট</td><td>৳ 999.00', false)->assertSee('"price":999', false);
     }
 
     public function test_no_consent_banner_or_customer_messages(): void

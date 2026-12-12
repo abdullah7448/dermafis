@@ -56,15 +56,25 @@
 
   /* YouTube / video player, visitor identity and behaviour tracking live in tracker.js */
 
-  /* ---------- lightbox: review screenshots and certificates ---------- */
+  /* ---------- lightbox: every page picture opens big with its caption.
+     Phone: the picture fills the screen width; tap it to zoom in (scroll to look around), tap again to zoom out; pinch works too. ---------- */
   (function lightbox() {
     var box = document.getElementById('lightbox'), img = document.getElementById('lightboxImg'), count = document.getElementById('lightboxCount');
     if (!box) return;
-    var list = [], idx = 0, lastFocus = null, startX = null;
+    var stage = document.getElementById('lightboxStage') || box, cap = document.getElementById('lightboxCap');
+    var list = [], idx = 0, lastFocus = null, startX = null, pinch = false;
+    function zoomed() { return box.classList.contains('zoomed'); }
+    function zoom(on) {
+      box.classList.toggle('zoomed', on);
+      stage.scrollTop = 0; stage.scrollLeft = on ? (stage.scrollWidth - stage.clientWidth) / 2 : 0;
+    }
     function show(i) {
       idx = (i + list.length) % list.length;
-      img.src = list[idx].getAttribute('data-lb');
-      img.alt = (list[idx].querySelector('img') || {}).alt || '';
+      var el = list[idx];
+      zoom(false);
+      img.src = el.getAttribute('data-lb');
+      img.alt = (el.querySelector('img') || {}).alt || '';
+      if (cap) cap.textContent = el.getAttribute('data-lb-cap') || img.alt;
       count.textContent = list.length > 1 ? bn(idx + 1) + ' / ' + bn(list.length) : '';
     }
     function open(btn) {
@@ -75,13 +85,14 @@
       box.querySelector('[data-lb-close]').focus();
       clarityEvent('lightbox_open');
     }
-    function close() { box.hidden = true; img.src = ''; document.body.classList.remove('lb-open'); if (lastFocus) lastFocus.focus(); }
+    function close() { box.hidden = true; zoom(false); img.src = ''; document.body.classList.remove('lb-open'); if (lastFocus) lastFocus.focus(); }
     document.addEventListener('click', function (e) {
       var t = e.target.closest('[data-lb]'); if (t) { open(t); return; }
       if (box.hidden) return;
+      if (e.target === img) { zoom(!zoomed()); return; }
       var step = e.target.closest('[data-lb-step]');
       if (step) { show(idx + +step.getAttribute('data-lb-step')); return; }
-      if (e.target.closest('[data-lb-close]') || e.target === box) close();
+      if (e.target.closest('[data-lb-close]') || e.target === box || e.target === stage) close();
     });
     document.addEventListener('keydown', function (e) {
       if (box.hidden) return;
@@ -89,9 +100,13 @@
       else if (e.key === 'ArrowRight') show(idx + 1);
       else if (e.key === 'ArrowLeft') show(idx - 1);
     });
-    box.addEventListener('touchstart', function (e) { startX = e.touches[0].clientX; }, { passive: true });
+    // Swipe left/right = next/previous picture, but not while zoomed or pinching.
+    box.addEventListener('touchstart', function (e) {
+      pinch = e.touches.length > 1;
+      startX = pinch ? null : e.touches[0].clientX;
+    }, { passive: true });
     box.addEventListener('touchend', function (e) {
-      if (startX === null) return;
+      if (startX === null || pinch || zoomed() || (window.visualViewport && window.visualViewport.scale > 1.05)) { startX = null; return; }
       var dx = e.changedTouches[0].clientX - startX; startX = null;
       if (Math.abs(dx) > 45) show(idx + (dx < 0 ? 1 : -1));
     }, { passive: true });
