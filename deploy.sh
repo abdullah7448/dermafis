@@ -35,7 +35,7 @@ COMPOSER=("$PHP" "$(command -v composer)")
 export COMPOSER_MEMORY_LIMIT=-1
 
 installed=0
-[ -f .env ] && [ -f vendor/autoload.php ] && installed=1
+[ -f .env ] && [ -f vendor/autoload.php ] && [ -f storage/framework/deployed ] && installed=1
 
 down=0
 finish() { if [ "$down" = 1 ]; then "$PHP" artisan up >/dev/null 2>&1 || true; fi; }
@@ -98,4 +98,5 @@ if [ "$down" = 1 ]; then
   down=0
 fi
 
+date > storage/framework/deployed   # marks a finished install; until then every run does the full setup
 printf '\n\033[1;32mDone. Running: %s\033[0m\n' "$(git log -1 --pretty='%h %s')"
