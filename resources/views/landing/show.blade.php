@@ -94,7 +94,7 @@
   <div class="wrap">
     <a class="nav-brand" href="{{ url('/') }}" aria-label="Dermafis">
       <img src="{{ $mark }}" alt="" width="40" height="33">
-      <span>Dermafis<small>A HEDAAYA BRAND</small></span>
+      <span>Dermafis</span>
     </a>
     <a href="#order" class="nav-cta" data-order-cta="header">অর্ডার করুন</a>
   </div>
@@ -117,12 +117,12 @@
     <a href="#order" class="btn-cta" data-order-cta="hero">এখনই অর্ডার করুন {!! $arrow !!}</a>
     <p class="micro">ক্যাশ অন ডেলিভারি · {{ $delivery > 0 ? 'দ্রুত ডেলিভারি' : 'ফ্রি হোম ডেলিভারি' }} · মানি ব্যাক গ্যারান্টি</p>
   </div>
-  <ol class="journey" aria-label="ভয় থেকে নির্ভয়">
+  <!-- <ol class="journey" aria-label="ভয় থেকে নির্ভয়">
     <li class="on">ভয়</li><li>জানা</li><li>ভরসা</li><li>নির্ভয়</li>
-  </ol>
+  </ol> -->
 </section>
 
-<section data-section="symptoms" class="sec">
+<section data-section="symptoms" class="sec" style="border-top: 2px solid #eee;">
   <div class="wrap">
     <header class="sh">
       <span class="step"><b>০১</b>ভয়: কেন বিপজ্জনক</span>
