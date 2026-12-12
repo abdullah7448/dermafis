@@ -183,7 +183,7 @@
   <div class="wrap">
     <header class="sh">
       <h2>সরকারি প্রতিষ্ঠানে <span class="accent">পরীক্ষিত ও অনুমোদিত</span></h2>
-      <p class="sub">BCSIR ও BSTI · ছবিতে চাপ দিলে বড় হবে</p>
+      <p class="sub">BCSIR ও BSTI · </p>
     </header>
     <div class="certs" data-lb-group="certs">
       @foreach($certs as [$file, $title, $rows, $text])
@@ -236,7 +236,7 @@
       </button>
       @endfor
     </div>
-    <p class="swipe-hint" aria-hidden="true">← স্লাইড করুন · ছবিতে চাপ দিলে বড় হবে →</p>
+    <p class="swipe-hint" aria-hidden="true">← স্লাইড করুন ·  →</p>
     <div class="sec-cta"><a href="#order" class="btn-cta" data-order-cta="reviews">এখনই অর্ডার করুন {!! $arrow !!}</a></div>
   </div>
 </section>
@@ -321,7 +321,7 @@
           <p>পণ্য হাতে পেয়ে মূল্য পরিশোধ করুন।</p>
         </div>
         <button type="submit" class="place" id="submitBtn">অর্ডার করুন</button>
-        <p class="secure">🔒 আপনার তথ্য শুধু ডেলিভারির জন্য ব্যবহার হবে</p>
+        <p class="secure">🔒</p>
       </div>
     </form>
     @endif
@@ -354,7 +354,7 @@
   <button type="button" class="lb-nav lb-prev" data-lb-step="-1" aria-label="আগের ছবি">&#8249;</button>
   <div class="lb-stage" id="lightboxStage"><img id="lightboxImg" src="" alt=""></div>
   <button type="button" class="lb-nav lb-next" data-lb-step="1" aria-label="পরের ছবি">&#8250;</button>
-  <div class="lb-foot"><p class="lb-cap" id="lightboxCap"></p><span class="lb-count" id="lightboxCount"></span><small class="lb-tip">ছবিতে চাপ দিলে আরও বড় হবে</small></div>
+  <div class="lb-foot"><p class="lb-cap" id="lightboxCap"></p><span class="lb-count" id="lightboxCount"></span><small class="lb-tip"> </small></div>
 </div>
 
 @unless($recentOrder)
